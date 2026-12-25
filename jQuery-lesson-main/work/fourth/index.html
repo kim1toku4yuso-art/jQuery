@@ -60,7 +60,29 @@
       // ・ホバー時にリストがスライドしながら表示されること
       // ・連続で何回もホバーした時、手を止めているのにリストがスライドし続けないか
       // ・出てきたリストの上にホバーできるか
-      // ※必ずレビュー前に上記挙動が問題ないか確認すること
+      // ※必ずレビュー前に上記挙動が問題ないか確認すること。
+      
+
+
+
+
+
+      $(function() { //htmlの読み込みが終わったら実行する　引数なしの無名関数を定義
+        //表示する関数
+        //メソッドをつなげて、メニューを下に開く動きをする
+        function openMenu() {  //関数を定義
+          $(this).children('.menu__list__childList').stop().slideDown(); //$(this)の.children()メソッドに文字列'.menu~ を引数として渡して子要素を取得
+                                                                         //引数なし　初期値のまま　メソッドつなげる
+        }
+
+        //非表示にする関数
+        //メソッドをつなげてメニューを閉じている
+        function closeMenu() { //関数を定義
+          $(this).children('.menu__list__childList').stop().slideUp();
+        }
+        //マウスに乗った時にメニューが開き、離れたときに閉じる
+          $('.menu__list > li').hover(openMenu,closeMenu); //menu__list 直下のli .hover()メソッドの引数として関数openMenu関数closeMenuを渡す。
+      });
     </script>
   </body>
 </html>

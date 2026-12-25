@@ -25,11 +25,29 @@
     <script src="../../common/js/jquery.js"></script>
     <script>
       // 今回やるのはタブメニューです。
+      $(function() { //
+        $('.nav > li').click(function() { //文字列'nav > li'をセレクターとして .navの直下にあるli要素を取得
+          let index = $('.nav > li').index(this);  //>(大なり)つけることで、navのすぐ下にある子要素のliだけを指定する
+                                                   //nav li だとnavにあるすべてが指定される
+                                                   //.clickメソッドにクリック時に実行する無名関数を渡しています
+
+          $('.contents > li').addClass('is-hidden'); //文字列contentsの直下のcontents liに
+                                                     //含まれるものだけをaddclass()メソッドに文字列is-hiddenを引数として渡す
+                                                     //すべての要素にis-hiddenクラスを付与(非表示に)してる
+                                                     //中身を差し替えるため
+
+
+          $('.contents > li').eq(index).removeClass('is-hidden');  //.eqメソッドに変数index(整数)を渡す.removeClassメソッドに文字列is-hiddenを引数として渡す
+                                                                   //クラスを削除している
+        });
+      });
       // navの小要素であるliをクリックして、contents内の小要素であるli要素を表示させる。
       // .index() 要素のindexを取得します。
       // .eq() 引数に応じたindexの要素を指定します。
       // .addClass() クラスを追加します。
       // .removeClass() クラスを削除します。
+
+
     </script>
   </body>
 </html>

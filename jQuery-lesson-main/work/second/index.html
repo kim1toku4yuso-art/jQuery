@@ -21,9 +21,27 @@
     </div>
     <script src="../../common/js/jquery.js"></script>
     <script>
-      // 今回やるのはモーダルです。
+
+
+
+
+      // 今回やるのはモーダルです。モーダルウィンドウのこと(親ウィンドウから開かれた子ウィンドウ)
+
+
       // .modal-show をクリックすることで .modal をfadeInさせる。
+
+
+      $(function() { //引数なしで無名関数を定義している
+        $(".modal-show").click(function () { //クリックしたら、 //文字列".maodal-showを引数として渡して取得したQueryオブジェクト
+          $(".modal").fadeIn(1000); //.modalクラスがついた要素を1秒(1000ミリ秒)かけて表示する
+        });
+      });
       // .modal-close をクリックで .modal をfadeOutさせる。
+      $(function() { //引数なし無名関数
+        $(".modal-close").click(function () { //文字列"modal-closeを引数を引数として渡して取得したjqueryオブジェクト
+          $(".modal").fadeOut(1000); //.modalクラスにがついた要素を1秒かけて消す。
+        });
+      });
       // .click() クリック時のイベントを登録する。
       // .fadeIn() 一定時間かけてフェードインする。
       // .fadeOut() 一定時間かけてフェードアウトする。
