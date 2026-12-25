@@ -16,6 +16,126 @@
   <script src="../../common/js/jquery.js"></script>
   <script>
     // 回答はここに書いてね
+
+  // 「ポケモンを探す」ボタンを押した後の画面表示
+  let huntforHtml =  //ポケモンを探すを押したら、変数が呼び出される
+  `
+    <button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>
+  `;
+
+    //出現中のポケモン名を保持する変数　初期値で空文字
+  let currentPokemonName ="";
+    //探すボタンを押してから、ランダムなポケモンが現れる
+
+
+
+  $(document).on("click", ".search-btn", function() { 
+    //$関数にdocumentの中のonメソッドに
+    // 第一引数の文字列click、第二引数にsearch-btnクラスを渡して
+    // 無名関数を定義
+
+
+
+    let randomId = Math.floor(Math.random() * 151) + 1;
+    //Mathオブジェクトを使って、1～151までのランダムな整数を生成して、randomIdに格納
+  
+
+
+
+
+    //Ajaxでポケモンのデータを取得
+  $.ajax({
+    url: `https://pokeapi.co/api/v2/pokemon/${randomId}`,
+    type: "GET", //pokeAPIに対してデータを取得したい
+    dataType: "json"  //テキストデータの形式　オブジェクトに自動で変換
+  }).done(function(res) { //成功したときに入る、APIから返ってきたデータ全部
+
+    let imgUrl = res.sprites.front_default;
+                    //プロパティの値をimgUrlに代入　画像のURL
+
+
+
+    $.ajax({
+      url: res.species.url,  //resの中にある日本語名のってるURL
+      type: "GET",
+      dataType: "json"
+  }).done(function(speciesRes) { //取得に成功したとき
+    //ポケモンの名前を日本語にする処理
+    //日本語の名前データを検索して取得　日本語データがない場合英語名で表示
+    let jaName = speciesRes.names.find(n => n.language.name === "ja");  //.find 条件に合うものを見つけたら取り出す nとはspeciesRes.names
+    currentPokemonName = jaName ? jaName.name : res.name; //三項演算子　①条件 ? ②YESのとき : ③NOのとき
+
+
+
+      //pokemonと遭遇した時に表示する
+      let encountHtml = ` 
+
+        <p class="name">${currentPokemonName}</p> 
+       <div>
+         <img class="img" src="${imgUrl}" alt="${currentPokemonName}">
+       </div>
+       <div>
+        <button class="btn catch-btn">捕まえる</button>
+        <button class="btn" data-js="reset">逃げる</button>
+       </div>
+  `;
+  //ラッパーのエンカウントhtmlに書き換える
+  //新しく取得したポケモンに切り替わる
+  $(".wrapper").html(encountHtml);
+   }); 
+ });
+});
+
+
+//捕まえるボタンを押したとき、(50%で分岐)
+$(document).on("click", ".catch-btn", function() {
+  //Math.random() は　0 以上1未満の乱数を返すため、<0.5でちょうど50％になる
+  let isSuccess = Math.random() < 0.5;
+
+  if (isSuccess) {
+    //取得に成功したら、モンスターボールの画像表示させる
+    $.ajax({
+      url:`https://pokeapi.co/api/v2/item/4`,
+      type: "GET",
+      dataType: "json"
+    }).done(function(res) {
+    let ballImgUrl = res.sprites.default; 
+
+    //成功時
+    let getHtml =
+  `
+    <p class="name">ゲットしました</p>
+    <div>
+      <img class="img" src="${ballImgUrl}" alt="モンスターボール">
+    </div>
+    <div>
+      <button class="btn" data-js="reset">戻る</button>
+    </div>
+  `;
+  $(".wrapper").html(getHtml); //wrapperクラスを選び出して、getHtmlの中身を書き換える
+  });
+
+
+ }else {
+  //失敗時
+  let failHtml =
+  `
+  <p class="text">逃げられてしまった...</p>
+  <div>
+    <button class="btn mt" data-js="reset">戻る</button>
+  </div>
+  `;
+  $(".wrapper").html(failHtml);
+ }
+});
+
+
+
+
+//逃げる.戻るボタンがクリックされたとき、探索画面に戻す
+$(document).on("click", '[data-js="reset"]', function() {
+  $(".wrapper").html(huntforHtml);
+});
   </script>
 </body>
 </html>
